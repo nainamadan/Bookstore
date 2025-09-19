@@ -1,0 +1,210 @@
+### Signup API Test
+POST  http://localhost:1000/api/v1/sign-up
+Content-Type: application/json
+
+{
+  "username": "nooo",
+  "email": "naina@ema.com",
+  "password": "1234567",
+  "address": "India haryana"
+}
+### Signin API Test
+POST http://localhost:1000/api/v1/sign-in
+Content-Type: application/json
+
+{
+  "username": "nooo",
+  "password": "1234567"
+}
+
+
+### 3. Get User Information (authenticated request)
+GET  http://localhost:1000/api/v1/get-user-Information
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoibm9vbyIsInJvbGUiOiJ1c2VyIiwiaWQiOiI2OGM0M2RmODk2MjAxNjkyNmNhODY3ZjkiLCJpYXQiOjE3NTc2OTE0MDUsImV4cCI6MTc2MDI4MzQwNX0.7TfcleH7cTXCgf0tWUfy7NjOnjAz_dRCX0_mL3RUciM
+id:68c43df8962016926ca867f9
+
+### 4. Update Address (authenticated request)
+PUT http://localhost:1000/api/v1/update-address
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoibm9vbyIsInJvbGUiOiJ1c2VyIiwiaWQiOiI2OGM0M2RmODk2MjAxNjkyNmNhODY3ZjkiLCJpYXQiOjE3NTc2OTE0MDUsImV4cCI6MTc2MDI4MzQwNX0.7TfcleH7cTXCgf0tWUfy7NjOnjAz_dRCX0_mL3RUciM
+id:68c43df8962016926ca867f9
+Content-Type: application/json
+
+{
+  "address": "haryana se h ladaar"
+}
+
+
+
+
+
+
+### 1. Admin Signup
+POST http://localhost:1000/api/v1/sign-up
+Content-Type: application/json
+
+{
+  "username": "admin ji",
+  "email": "admin@ele.com",
+  "password": "admin123",
+  "address": "India se h ",
+  "role": "admin"
+}
+
+###
+
+### 2. Admin Signin
+POST http://localhost:1000/api/v1/sign-in
+Content-Type: application/json
+
+{
+  "username": "admin ji",
+  "password": "admin123"
+}
+
+# > {% client.global.set("token", response.body.token); %}
+# > {% client.global.set("id", response.body.id); %}
+
+###
+
+### 3. Add Book (Admin only)
+POST http://localhost:1000/api/v1/add-book
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4gamkiLCJyb2xlIjoiYWRtaW4iLCJpZCI6IjY4YzQzZTlmOTYyMDE2OTI2Y2E4NjgwMSIsImlhdCI6MTc1NzY5MTU2NSwiZXhwIjoxNzYwMjgzNTY1fQ.CP3jvCjUwrKRCTiy_8LAOm9b1MA2M_qiq_05JJxt_LU
+Content-Type: application/json
+
+
+{
+    "url":"https://covers.openlibrary.org/b/id/7222249-L.jpg",
+  "title": "Pride and Prejudice",
+    "author": "Harper Leee",
+  "price": 550,
+  "desc": "Comprehensive guide to building dynamic web apps with React.",
+  "language": "English"
+}
+
+
+
+
+### Update Book API
+PUT http://localhost:1000/api/v1/update-book
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4gamkiLCJyb2xlIjoiYWRtaW4iLCJpZCI6IjY4YzQzZTlmOTYyMDE2OTI2Y2E4NjgwMSIsImlhdCI6MTc1NzY5MTU2NSwiZXhwIjoxNzYwMjgzNTY1fQ.CP3jvCjUwrKRCTiy_8LAOm9b1MA2M_qiq_05JJxt_LU
+bookId: 68bf202c5aaa738568ef884b
+
+{
+  "url": "https://example.com/new-book-cover.jpg",
+  "title": "Mastering Node.js - Updated",
+  "author": "Naina Madan",
+  "price": 450,
+  "desc": "Updated complete guide to Node.js",
+  "language": "English"
+}
+
+### 1. Delete a book (Admin only)
+# 
+DELETE http://localhost:1000/api/v1/delete-book/68bf22fc8d0a8fe96ecc2283
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4gamkiLCJyb2xlIjoiYWRtaW4iLCJpZCI6IjY4YzQzZTlmOTYyMDE2OTI2Y2E4NjgwMSIsImlhdCI6MTc1NzY5MTU2NSwiZXhwIjoxNzYwMjgzNTY1fQ.CP3jvCjUwrKRCTiy_8LAOm9b1MA2M_qiq_05JJxt_LU
+
+
+
+### 5. Get All Books (Authenticated users)
+GET http://localhost:1000/api/v1/get-all-books
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4gamkiLCJyb2xlIjoiYWRtaW4iLCJpZCI6IjY4YzQzZTlmOTYyMDE2OTI2Y2E4NjgwMSIsImlhdCI6MTc1Nzc2ODI5NiwiZXhwIjoxNzYwMzYwMjk2fQ.g3lNcbZJXLJn_TVWpvrMuk1zmRr6gUoVmI-Nr6hpl1E
+
+
+### Get Recent Books API
+GET http://localhost:1000/api/v1/get-recent-books
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4gamkiLCJyb2xlIjoiYWRtaW4iLCJpZCI6IjY4YzQzZTlmOTYyMDE2OTI2Y2E4NjgwMSIsImlhdCI6MTc1NzY5MTU2NSwiZXhwIjoxNzYwMjgzNTY1fQ.CP3jvCjUwrKRCTiy_8LAOm9b1MA2M_qiq_05JJxt_LU
+Content-Type: application/json
+
+### Get Book By ID
+GET http://localhost:1000/api/v1/get-book-byId/68c45de778bb9046495ac70d
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4gamkiLCJyb2xlIjoiYWRtaW4iLCJpZCI6IjY4YzQzZTlmOTYyMDE2OTI2Y2E4NjgwMSIsImlhdCI6MTc1Nzc2ODI5NiwiZXhwIjoxNzYwMzYwMjk2fQ.g3lNcbZJXLJn_TVWpvrMuk1zmRr6gUoVmI-Nr6hpl1E
+Content-Type: application/json
+
+
+### Add Book to Favorites
+POST http://localhost:1000/api/v1/add-book-fav
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4gamkiLCJyb2xlIjoiYWRtaW4iLCJpZCI6IjY4YzQzZTlmOTYyMDE2OTI2Y2E4NjgwMSIsImlhdCI6MTc1NzY5MTU2NSwiZXhwIjoxNzYwMjgzNTY1fQ.CP3jvCjUwrKRCTiy_8LAOm9b1MA2M_qiq_05JJxt_LU
+
+{
+  "bookId": "68c43f07962016926ca86809"
+}
+
+
+
+### Remove Book from Favorites
+POST  http://localhost:1000/api/v1/delete-book-fav
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4gamkiLCJyb2xlIjoiYWRtaW4iLCJpZCI6IjY4YzQzZTlmOTYyMDE2OTI2Y2E4NjgwMSIsImlhdCI6MTc1NzY5MTU2NSwiZXhwIjoxNzYwMjgzNTY1fQ.CP3jvCjUwrKRCTiy_8LAOm9b1MA2M_qiq_05JJxt_LU
+
+{
+  "bookId": "68c43f07962016926ca86809"
+}
+
+### Get Favorite Books
+GET http://localhost:1000/api/v1/get-fav-books
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4gamkiLCJyb2xlIjoiYWRtaW4iLCJpZCI6IjY4YzQzZTlmOTYyMDE2OTI2Y2E4NjgwMSIsImlhdCI6MTc1NzY5MTU2NSwiZXhwIjoxNzYwMjgzNTY1fQ.CP3jvCjUwrKRCTiy_8LAOm9b1MA2M_qiq_05JJxt_LU
+id: 68c43f07962016926ca86809
+
+
+### add book to cart
+POST http://localhost:1000/api/v1/add-to-cart
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4gamkiLCJyb2xlIjoiYWRtaW4iLCJpZCI6IjY4YzQzZTlmOTYyMDE2OTI2Y2E4NjgwMSIsImlhdCI6MTc1NzY5MTU2NSwiZXhwIjoxNzYwMjgzNTY1fQ.CP3jvCjUwrKRCTiy_8LAOm9b1MA2M_qiq_05JJxt_LU
+
+{
+  "bookId": "68c43f07962016926ca86809"
+}
+
+### remove book to cart
+PUT http://localhost:1000/api/v1/remove-from-cart/68c43f07962016926ca86809
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4gamkiLCJyb2xlIjoiYWRtaW4iLCJpZCI6IjY4YzQzZTlmOTYyMDE2OTI2Y2E4NjgwMSIsImlhdCI6MTc1NzY5MTU2NSwiZXhwIjoxNzYwMjgzNTY1fQ.CP3jvCjUwrKRCTiy_8LAOm9b1MA2M_qiq_05JJxt_LU 
+id:68c43f07962016926ca86809
+
+
+
+
+### Get Cart Books
+GET http://localhost:1000/api/v1/get-cart-books
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4gamkiLCJyb2xlIjoiYWRtaW4iLCJpZCI6IjY4YzQzZTlmOTYyMDE2OTI2Y2E4NjgwMSIsImlhdCI6MTc1NzY5MTU2NSwiZXhwIjoxNzYwMjgzNTY1fQ.CP3jvCjUwrKRCTiy_8LAOm9b1MA2M_qiq_05JJxt_LU 
+id: 68c43f07962016926ca86809
+
+
+###order Books
+POST http://localhost:1000/api/v1/place-order
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4gamkiLCJyb2xlIjoiYWRtaW4iLCJpZCI6IjY4YzQzZTlmOTYyMDE2OTI2Y2E4NjgwMSIsImlhdCI6MTc1NzY5MTU2NSwiZXhwIjoxNzYwMjgzNTY1fQ.CP3jvCjUwrKRCTiy_8LAOm9b1MA2M_qiq_05JJxt_LU 
+
+
+{
+  "order": [
+    { 
+      "bookId": "68c43f07962016926ca86809"
+     }
+   
+  ]
+}
+
+
+###order Books history
+POST http://localhost:1000/api/v1/get-order-history
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW4gamkiLCJyb2xlIjoiYWRtaW4iLCJpZCI6IjY4YzQzZTlmOTYyMDE2OTI2Y2E4NjgwMSIsImlhdCI6MTc1NzY5MTU2NSwiZXhwIjoxNzYwMjgzNTY1fQ.CP3jvCjUwrKRCTiy_8LAOm9b1MA2M_qiq_05JJxt_LU 
+id: 68bd8082dfaa6bc65bd4e3ae
+
+###get all orders admin
+GET http://localhost:1000/api/v1/get-all-orders
+Content-Type: application/json
+Authorization: Bearer 
+
+###status changed
+POST http://localhost:1000/api/v1/update-status/68bf2ea2c90d0df6136f677
+Content-Type: application/json
+Authorization: Bearer <your_jwt_token>
+
+{
+  "status": "shipped"
+}
